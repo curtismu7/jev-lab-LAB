@@ -4,6 +4,8 @@ import VerifyMark from "./components/VerifyMark.jsx";
 import TopMenu, { applyFontSize } from "./top-menu/TopMenu.jsx";
 import { getCatalog, getInfo, judge, requestModeSwitch, resetServer, getTalkTrack } from "./lib/api.js";
 import TalkTrackDialog from "./talk-track/TalkTrackDialog.jsx";
+import HelpDialog from "./help-dialog/HelpDialog.jsx";
+import { HELP_SECTIONS } from "./helpContent";
 // Opened from Customer Agent LAB (UC-LEARN15 routes here): strip + header Back only. Nothing is preselected.
 import ReturnLink from "./return-link/ReturnLink.jsx";
 import JudgeTab from "./tabs/JudgeTab.jsx";
@@ -42,6 +44,7 @@ export default function App() {
   const [theme, setTheme] = useState(() => (["light", "dark"].includes(read("jevl.theme", "")) ? read("jevl.theme", "") : "system"));
   const [present, setPresent] = useState(() => read("jevl.present", "0") === "1");
   const [talkOpen, setTalkOpen] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
   const [talk, setTalk] = useState([]);
   useEffect(() => { getTalkTrack().then((t) => setTalk(t.talkTrack ?? [])).catch(() => {}); }, []);
   const [fontStep, setFontStep] = useState(() => { const f = read("jevl.font", "M"); return ["S", "M", "L"].includes(f) ? f : "M"; });
@@ -116,7 +119,7 @@ export default function App() {
           fontSize={{ value: fontStep, onChange: setFontStep }}
           present={{ active: present, onToggle: () => setPresent((v) => { write("jevl.present", v ? "0" : "1"); return !v; }), label: "Present (P)" }}
           talkTrack={{ active: talkOpen, onToggle: () => setTalkOpen((v) => !v) }}
-          help={{ href: "https://github.com/curtismu7/jev-lab-LAB#readme" }}
+          help={{ onClick: () => setHelpOpen(true), title: "What this lab is, and what is simulated" }}
           version={info?.version || null}
           onReset={async () => { await resetServer(); setAnnounce("Server state reset."); }}
         >
@@ -146,6 +149,7 @@ export default function App() {
       <footer><p className="muted small">{catalog.deciders.map((d) => d.label).join(" vs ")}. Scores are one input to policy — never permission by themselves.</p></footer>
       <div aria-live="polite" className="sr-only">{announce}</div>
       <TalkTrackDialog isOpen={talkOpen} onClose={() => setTalkOpen(false)} talk={talk} />
+      <HelpDialog isOpen={helpOpen} onClose={() => setHelpOpen(false)} sections={HELP_SECTIONS} docsUrl="https://github.com/curtismu7/jev-lab-LAB#readme" />
 
     </>
   );
