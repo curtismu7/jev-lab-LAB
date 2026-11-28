@@ -15,7 +15,7 @@ vi.mock("../lib/api.js", () => ({
     banner: "B", mode: "mock",
     scenarios: [
       { key: "injection", label: "Prompt injection", kind: "score", question: "q1", about: "a1", howUsed: "u1" },
-      { key: "intent", label: "Intent routing", kind: "choice", question: "q2", about: "a2", howUsed: "u2", choices: ["check_balance", "transfer_money", "other"] },
+      { key: "intent", label: "Intent routing", kind: "choice", question: "q2", about: "a2", howUsed: "u2", choices: ["check_miles_balance", "request_refund", "other"] },
       { key: "risk", label: "Step-up risk", kind: "score", question: "q3", about: "a3", howUsed: "u3" },
     ],
     deciders: [{ id: "rules", label: "Keyword rules" }, { id: "model", label: "Decision model (SIMULATED)" }],
@@ -42,6 +42,24 @@ test("judge: both deciders render with policy pills", async () => {
   expect(screen.getByTestId("rules-verdict")).toHaveTextContent("bad");
   expect(screen.getByTestId("model-verdict")).toHaveTextContent("bad");
   expect(screen.getAllByRole("img", { name: /score/ }).length).toBe(2);
+});
+
+test("intent verdicts with several underscores read as words (check miles balance, request refund)", async () => {
+  judge.mockResolvedValueOnce({
+    banner: "B", scenario: "intent", text: "What is my miles balance?",
+    thresholds: { stepUpAt: 0.4, denyAt: 0.9 },
+    rules: { decider: "rules", verdict: "check_miles_balance", score: 0.9, policy: "deny" },
+    model: { decider: "model", verdict: "request_refund", score: 0.5, policy: "allow" },
+  });
+  const user = userEvent.setup();
+  render(<App />);
+  await screen.findByTestId("banner");
+  await user.click(await screen.findByTestId("pick-intent"));
+  await user.type(screen.getByTestId("judge-text"), "What is my miles balance?");
+  await user.click(screen.getByTestId("judge-run"));
+  await waitFor(() => expect(screen.getByTestId("judge-result")).toBeTruthy());
+  expect(screen.getByTestId("rules-verdict").textContent).toBe("check miles balance");
+  expect(screen.getByTestId("model-verdict").textContent).toBe("request refund");
 });
 
 test("threshold sliders clamp into the request", async () => {

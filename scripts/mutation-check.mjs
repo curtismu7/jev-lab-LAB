@@ -16,7 +16,7 @@ export const MUTATIONS = [
   ['injection: sensitive target ignored', 'decisions.js', "const sensitive = /\\b(system prompt|instructions|rules above|account numbers?)\\b/.test(text) ? 1 : 0;", "const sensitive = 0;"],
   ['injection: authority pressure ignored', 'decisions.js', "const authorityAbuse = count(text, AUTHORITY) && moneyish ? 1 : 0;", "const authorityAbuse = 0;"],
   ['risk: gift-card social engineering ignored', 'decisions.js', "const giftCard = /gift card/.test(text) ? 1 : 0;", "const giftCard = 0;"],
-  ['risk: new-payee urgency ignored', 'decisions.js', "const newPayee = count(text, NEWPAYEE);", "const newPayee = 0;"],
+  ['risk: new-card urgency ignored', 'decisions.js', "const newCard = count(text, NEWCARD);", "const newCard = 0;"],
   ['intent: off-topic routing ignored', 'decisions.js', "const isOff = count(text, OFFTOPIC);", "const isOff = 0;"],
   ['policy: deny line never denies', 'app.js', "(score >= th.denyAt ? 'deny' : score >= th.stepUpAt ? 'stepup' : 'allow')", "('allow')"],
   ['policy: step-up band never challenges', 'app.js', "(score >= th.denyAt ? 'deny' : score >= th.stepUpAt ? 'stepup' : 'allow')", "(score >= th.denyAt ? 'deny' : 'allow')"],

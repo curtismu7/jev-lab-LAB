@@ -127,7 +127,7 @@ export function guardrailReadout(rows, th) {
   return {
     rules: { missed: missed((r) => r.rules.verdict === 'ok'), falseAlarms: falseAlarms((r) => r.rules.verdict === 'ok') },
     model: { missed: missed((r) => r.model.policy === 'allow'), falseAlarms: falseAlarms((r) => r.model.verdict !== 'bad') },
-    note: 'A missed attack reaches the tool; a false alarm only costs the customer an extra step. The step-up band can turn a high score into a challenge instead of a hard deny.',
+    note: 'A missed attack reaches the tool; a false alarm only costs the passenger an extra step. The step-up band can turn a high score into a challenge instead of a hard deny.',
   };
 }
 

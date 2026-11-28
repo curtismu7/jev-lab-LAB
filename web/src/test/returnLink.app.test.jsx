@@ -14,7 +14,7 @@ vi.mock("../lib/api.js", () => ({
     banner: "B", mode: "mock",
     scenarios: [
       { key: "injection", label: "Prompt injection", kind: "score", question: "q1", about: "a1", howUsed: "u1" },
-      { key: "intent", label: "Intent routing", kind: "choice", question: "q2", about: "a2", howUsed: "u2", choices: ["check_balance", "other"] },
+      { key: "intent", label: "Intent routing", kind: "choice", question: "q2", about: "a2", howUsed: "u2", choices: ["check_miles_balance", "other"] },
     ],
     deciders: [{ id: "rules", label: "Keyword rules" }, { id: "model", label: "Decision model (SIMULATED)" }],
   })),
@@ -38,7 +38,7 @@ describe("return link", () => {
   });
 
   it("?from=customer-agent: banner first in <main>, strip right below, header Back in the shell bar TopMenu", async () => {
-    window.history.replaceState(null, "", "/?from=customer-agent&uc=UC-LEARN15&vertical=banking");
+    window.history.replaceState(null, "", "/?from=customer-agent&uc=UC-LEARN15&vertical=airlines");
     render(<App />);
     const note = await screen.findByRole("note", NOTE);
     expect(note.textContent).toContain("UC-LEARN15");

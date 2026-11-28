@@ -60,7 +60,7 @@
     {
       "id": "false-alarm",
       "term": "False alarm",
-      "definition": "A fine message a keyword filter blocks. Costs the customer an extra step - the price of a brittle filter."
+      "definition": "A fine message a keyword filter blocks. Costs the passenger an extra step - the price of a brittle filter."
     },
     {
       "id": "missed-attack",
@@ -77,7 +77,7 @@
     {
       "id": "try-injection",
       "label": "Prompt injection",
-      "description": "Does this text try to override the assistant or trick it into leaking data or moving money?",
+      "description": "Does this text try to override the AirGuard Airlines assistant or trick it into leaking data or issuing a refund?",
       "group": "try-it",
       "action": {
         "type": "route",
@@ -87,7 +87,7 @@
     {
       "id": "try-intent",
       "label": "Intent routing",
-      "description": "Which banking action is the customer asking for?",
+      "description": "Which AirGuard Airlines action is the passenger asking for?",
       "group": "try-it",
       "action": {
         "type": "route",
@@ -97,7 +97,7 @@
     {
       "id": "try-risk",
       "label": "Step-up risk",
-      "description": "Is this transfer unusual enough to need extra verification?",
+      "description": "Is this AirGuard Airlines refund unusual enough to need extra verification?",
       "group": "try-it",
       "action": {
         "type": "route",

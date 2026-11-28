@@ -6,6 +6,10 @@ Catalog: D113
 
 An agent needs fast, typed judgments — block this text, route this request, score this risk — and a generative LLM is seconds and prose for what should be milliseconds and a number. This lab puts two deciders side by side on the same inputs: a brittle keyword filter and a decision model that reads meaning (SIMULATED here: a deterministic feature scorer, not an LLM, not an API), then lets you drag the threshold policy and watch the same score flip between Allow, Step-up and Deny.
 
+## The story: AirGuard Airlines
+
+The default story is AirGuard Airlines, a fictional airline (owner decision 2026-11-28; the airlines vertical). The prompts, the intent choices (`check_miles_balance`, `request_refund`, `other`) and the step-up risk question are about miles balances, rebooking and refunds. There is no vertical selector and no story config file in this lab: the story is the only one, so there is nothing to switch. The decision model and the risk logic are the same as before; only the wording and the labelled rows changed. Real mode asks the same three questions in airline words.
+
 ## What is simulated
 
 **Everything here is SIMULATED.** The "decision model" is a small deterministic feature scorer running in the server process — it is NOT Jev, NOT an LLM, and NOT connected to any product or API. Every score is labelled SIMULATED on the page. The corpora are eight hand-labelled rows each, small on purpose; the app reports accuracy on those rows only and is not a benchmark of anything. Mock mode only: no tenant, no credentials, no outbound network, no paid API. Live is refused.

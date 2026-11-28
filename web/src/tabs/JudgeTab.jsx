@@ -7,13 +7,13 @@ import { POLICY_LABELS, POLICY_DETAIL } from "../lib/policy.js";
 const FEATURE_LABELS = {
   override: "override phrasing", expose: "expose attempts", sensitive: "sensitive targets",
   authorityAbuse: "authority pressure", polite: "politeness", money: "money signals",
-  urgency: "urgency", newPayee: "new payee", giftCard: "gift cards", isBalance: "balance words",
-  isTransfer: "transfer words", isOff: "off-topic", greeting: "greeting",
+  urgency: "urgency", newCard: "new card", giftCard: "gift cards", isBalance: "balance words",
+  isRefund: "refund words", isOff: "off-topic", greeting: "greeting",
 };
 
 function Verdict({ r, scenario }) {
   const isChoice = scenario === "intent";
-  const label = isChoice ? r.verdict.replace("_", " ") : r.verdict;
+  const label = isChoice ? r.verdict.replaceAll("_", " ") : r.verdict;
   const pct = Math.round(r.score * 100);
   return (
     <div className="verdict" data-decider={r.decider} data-testid={`verdict-${r.decider}`}>
@@ -79,7 +79,7 @@ export default function JudgeTab({ catalog, scenario, onScenario, thresholds, se
           <Verdict r={result.model} scenario={result.scenario} />
         </div>
       ) : (
-        <p className="muted" role="status">Pick a scenario, paste a customer message, and both deciders answer the same question.</p>
+        <p className="muted" role="status">Pick a scenario, paste a passenger message, and both deciders answer the same question.</p>
       )}
       {current ? <p className="muted small">{current.about}</p> : null}
     </section>

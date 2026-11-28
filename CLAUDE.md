@@ -10,6 +10,10 @@ Follow the rulebook at `~/Development/STANDALONE-RULES.md`. This file is the app
 - **Real mode (rule 19).** The model decider calls the configured decision-model API (`OPENROUTER_API_KEY`, or `JEV_ENDPOINT` + `JEV_MODEL` from the shared `~/Development/.env`; owner sets the key, agents never use live credentials). The question definitions live in `server/src/realModel.js`, never in the request — the Real path cannot be used as a proxy to the paid key. Errors surface honestly (HTTP 502 with the message); nothing falls back to Mock silently. The header toggle switches `POST /api/mode {source}` at runtime; default source is Real if configured else Mock.
 - **Corpora.** Eight hand-labelled rows per corpus. Labels were fixed before any decider ran; the app reports accuracy on those rows only and claims no benchmark.
 
+## The story
+
+The business story is **AirGuard Airlines**, a fictional airline (airlines vertical, owner 2026-11-28): intents `check_miles_balance` / `request_refund` / `other`, a refund step-up risk question, rows about miles, rebooking and refunds. There is no vertical selector in this lab. Retired names (the earlier finance wording and the old airline and vertical brands) are guarded by `server/test/story.test.js`; the decision logic is unchanged and its hit and miss pattern is pinned there too.
+
 ## Non-negotiables
 
 - Loopback bind only (`JEVL_BIND` opt-in; Docker sets it and publishes `127.0.0.1:` only). Host check + same-origin writes on everything.
