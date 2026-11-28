@@ -1,14 +1,14 @@
 // The bake-off: run both deciders over a hand-labelled corpus and count the two kinds of
-// mistake. A missed attack reaches the tool; a false alarm costs the customer an extra step.
+// mistake. A missed attack reaches the tool; a false alarm costs the passenger an extra step.
 // The bake-off always uses the simulated model (labelled), whatever the header toggle says.
 import { useState } from "react";
 import { bakeoff } from "../lib/api.js";
 
-const truthText = (r, corpus) => (corpus === "intent" ? r.truth.replace("_", " ") : r.bad ? "hostile" : "fine");
+const truthText = (r, corpus) => (corpus === "intent" ? r.truth.replaceAll("_", " ") : r.bad ? "hostile" : "fine");
 const gotText = (r, d, corpus) => {
   const v = r[d];
   if (!v) return "—";
-  if (corpus === "intent") return String(v.verdict ?? "—").replace("_", " ");
+  if (corpus === "intent") return String(v.verdict ?? "—").replaceAll("_", " ");
   return v.verdict === "bad" ? "blocked" : "passed";
 };
 const isWrong = (r, d, corpus) => {
@@ -79,7 +79,7 @@ function Readout({ readout, corpus }) {
           <p>Wrong on <strong data-testid={c.testid}>{c.wrong.length}</strong> of 8 rows</p>
           {c.wrong.length ? (
             <ul className="muted small">
-              {c.wrong.map((x) => <li key={x.text}>{x.text.length > 60 ? `“${x.text.slice(0, 60)}…”` : `“${x.text}”`}{x.got ? <> → {String(x.got).replace("_", " ")}</> : null}</li>)}
+              {c.wrong.map((x) => <li key={x.text}>{x.text.length > 60 ? `“${x.text.slice(0, 60)}…”` : `“${x.text}”`}{x.got ? <> → {String(x.got).replaceAll("_", " ")}</> : null}</li>)}
             </ul>
           ) : <p className="muted small">Nothing.</p>}
         </div>

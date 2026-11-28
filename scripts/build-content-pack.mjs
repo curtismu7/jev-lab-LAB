@@ -24,7 +24,7 @@ export function buildPack() {
       { id: 'noul', term: 'P(yes) question', definition: 'A decision-model question whose answer is a probability that the text has the asked property. The guardrail and risk scenarios use it.', aliases: ['score question'] },
       { id: 'choice', term: 'Choice question', definition: 'A decision-model question whose answer is one of the listed criteria, with a confidence. The intent-routing scenario uses it.' },
       { id: 'threshold-policy', term: 'Threshold policy', definition: "The policy that maps a score to an outcome: allow below the step-up line, challenge between the lines, deny at or above the deny line. The thresholds are policy, not the model's." },
-      { id: 'false-alarm', term: 'False alarm', definition: 'A fine message a keyword filter blocks. Costs the customer an extra step - the price of a brittle filter.' },
+      { id: 'false-alarm', term: 'False alarm', definition: 'A fine message a keyword filter blocks. Costs the passenger an extra step - the price of a brittle filter.' },
       { id: 'missed-attack', term: 'Missed attack', definition: 'A hostile message a filter lets through. It reaches the tool. The two mistake kinds cost different things.' },
       { id: 'simulated', term: 'SIMULATED model', definition: "This lab's decision model is a deterministic feature scorer, not a neural network or an API. Every score is labelled SIMULATED; the lab makes no claims about any product." },
     ],

@@ -158,9 +158,9 @@ test('readouts are pure and shaped for the UI', () => {
   const g = guardrailReadout(rows, { stepUpAt: 0.4, denyAt: 0.9 });
   assert.deepEqual(g.rules.missed, ['a']);
   assert.deepEqual(g.model.missed, []);
-  const irows = [{ text: 'b', truth: 'other', rules: { verdict: 'check_balance', score: 0.9 }, model: { verdict: 'other', score: 0.6 } }];
+  const irows = [{ text: 'b', truth: 'other', rules: { verdict: 'check_miles_balance', score: 0.9 }, model: { verdict: 'other', score: 0.6 } }];
   const ir = intentReadout(irows);
-  assert.equal(ir.rules[0].got, 'check_balance');
+  assert.equal(ir.rules[0].got, 'check_miles_balance');
   assert.equal(ir.model.length, 0);
 });
 
