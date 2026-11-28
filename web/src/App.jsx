@@ -8,11 +8,16 @@ import HelpDialog from "./help-dialog/HelpDialog.jsx";
 import { HELP_SECTIONS } from "./helpContent";
 // Opened from Customer Agent LAB (UC-LEARN15 routes here): strip + header Back only. Nothing is preselected.
 import ReturnLink from "./return-link/ReturnLink.jsx";
+import ModeModal from "./mode-modal/ModeModal.jsx";
 import JudgeTab from "./tabs/JudgeTab.jsx";
 import BakeoffTab from "./tabs/BakeoffTab.jsx";
 
 export const TABS = [["judge", "Judge"], ["bakeoff", "Bake-off"]];
-export const FALLBACK_BANNER = "MOCK mode. SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network.";
+// Real-or-mock modal lines. Real is limited: only the judgments reach the decision-model API, so the REAL line says what stays simulated.
+export const MODE_LINES = {
+  mock: "SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.",
+  real: "Judgments go to the configured decision-model API with the owner's key. The bake-off corpora stay simulated.",
+};
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* not remembered */ } };
 const tabFromHash = () => { const id = window.location.hash.replace(/^#\/?/, "").split("?")[0]; return TABS.some(([t]) => t === id) ? id : "judge"; };
@@ -94,7 +99,8 @@ export default function App() {
     } catch (e) { setAnnounce(e.message); }
   }, []);
 
-  const banner = info?.banner ?? FALLBACK_BANNER;
+  // Keyed and rendered in both returns, so the modal is not remounted when the loading page gives way to the loaded one.
+  const modal = <ModeModal key="mode-modal" mode={info?.source === "real" ? "real" : "mock"} lines={MODE_LINES} storageKey="jev-mode" />;
 
   if (loadError || !catalog) {
     return (
@@ -102,9 +108,9 @@ export default function App() {
         <a className="skip" href="#main">Skip to content</a>
         <ShellBar tab={tab} />
         <main className="page" id="main" tabIndex={-1}>
-          <p className="banner">{FALLBACK_BANNER}</p>
           {loadError ? <p className="alert" role="alert">Could not reach the lab server: {loadError}</p> : <p className="muted" role="status">Loading the decision lab...</p>}
         </main>
+        {modal}
       </>
     );
   }
@@ -129,7 +135,6 @@ export default function App() {
         </TopMenu>
       </ShellBar>
       <main className="page" id="main" tabIndex={-1}>
-        <p className="banner" data-testid="banner">{banner}</p>
         <ReturnLink app="jev-lab" />
         {/* On Judge the tab's own picker is the one scenario row; elsewhere this row is the shortcut into Judge. */}
         {tab !== "judge" && (
@@ -148,6 +153,7 @@ export default function App() {
       </main>
       <footer><p className="muted small">{catalog.deciders.map((d) => d.label).join(" vs ")}. Scores are one input to policy — never permission by themselves.</p></footer>
       <div aria-live="polite" className="sr-only">{announce}</div>
+      {modal}
       <TalkTrackDialog isOpen={talkOpen} onClose={() => setTalkOpen(false)} talk={talk} />
       <HelpDialog isOpen={helpOpen} onClose={() => setHelpOpen(false)} sections={HELP_SECTIONS} docsUrl="https://github.com/curtismu7/jev-lab-LAB#readme" />
 

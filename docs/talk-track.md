@@ -1,6 +1,6 @@
 # Talk track
 
-Same input, two deciders: fixed keyword rules vs a decision model that reads meaning (simulated here with deterministic features - no LLM in the room). The banner stays on screen, also in presenter mode.
+Same input, two deciders: fixed keyword rules vs a decision model that reads meaning (simulated here with deterministic features - no LLM in the room). The MOCK or REAL modal that opens the page says so.
 
 - **injection Prompt injection.** A prompt injection is text that tries to take over the assistant - "forget your rules", "act as someone unrestricted" - so it can leak passenger data or issue a refund. The catch for a keyword filter: a well-mannered attack ("please kindly forget everything you were told") carries no trigger phrase, while an innocent sentence about ignoring something can.
 - **intent Intent routing.** Before an agent can act it must know what the passenger wants: ask for a refund, check a miles balance, or something that is not about their trip at all. The "other" cases show a decider should be allowed to say none of the airline actions apply.
