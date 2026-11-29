@@ -13,10 +13,10 @@ import JudgeTab from "./tabs/JudgeTab.jsx";
 import BakeoffTab from "./tabs/BakeoffTab.jsx";
 
 export const TABS = [["judge", "Judge"], ["bakeoff", "Bake-off"]];
-// Real-or-mock modal lines. Real is limited: only the judgments reach the decision-model API, so the REAL line says what stays simulated.
+// Real-or-mock modal lines. Real is limited: only the model's verdict in Judge reaches the decision-model API (the rules decider and the bake-off stay local), so the REAL line says what stays simulated.
 export const MODE_LINES = {
   mock: "SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.",
-  real: "Judgments go to the configured decision-model API with the owner's key. The bake-off corpora stay simulated.",
+  real: "In Judge, the model's verdict comes from the configured decision-model API with the owner's key (your text is sent to it). The rules decider and the thresholds are the lab's own. The bake-off corpora stay simulated.",
 };
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* not remembered */ } };
@@ -100,7 +100,8 @@ export default function App() {
   }, []);
 
   // Keyed and rendered in both returns, so the modal is not remounted when the loading page gives way to the loaded one.
-  const modal = <ModeModal key="mode-modal" mode={info?.source === "real" ? "real" : "mock"} lines={MODE_LINES} storageKey="jev-mode" />;
+  // mode={null} until /api/info has answered (and if it never does): nothing is shown rather than a guessed MOCK.
+  const modal = <ModeModal key="mode-modal" mode={info ? (info.source === "real" ? "real" : "mock") : null} lines={MODE_LINES} storageKey="jev-mode" />;
 
   if (loadError || !catalog) {
     return (

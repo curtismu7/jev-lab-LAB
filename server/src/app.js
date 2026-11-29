@@ -17,7 +17,7 @@ import { shelfInfo } from './shelfLink.js';
 const WEB_DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
 const bad = (res, message, status = 400) => res.status(status).json({ error: status === 404 ? 'not_found' : 'bad_request', message });
 export const BANNER = (source) => source === 'real'
-  ? 'REAL mode. Judgments go to the configured decision-model API with the owner\'s key. The bake-off corpora stay simulated.'
+  ? 'REAL mode. In Judge, the model\'s verdict comes from the configured decision-model API with the owner\'s key (the text is sent to it). The rules decider and the thresholds are the lab\'s own. The bake-off corpora stay simulated.'
   : 'MOCK mode. SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.';
 const LIMITS = { text: 300, stepUpAt: [0, 1], denyAt: [0, 1] };
 const STEP_UP_DEFAULT = 0.4;
