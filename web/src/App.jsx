@@ -13,10 +13,10 @@ import JudgeTab from "./tabs/JudgeTab.jsx";
 import BakeoffTab from "./tabs/BakeoffTab.jsx";
 
 export const TABS = [["judge", "Judge"], ["bakeoff", "Bake-off"]];
-// Real-or-mock modal lines. Real would send only Judge's model call to the decision-model API, but the runtime netguard (installNetguard(), no allowlist) blocks it today (Judge answers 502 real_unavailable), so the REAL line says that.
+// Real-or-mock modal lines. The runtime netguard (installNetguard(), no allowlist) refuses every non-loopback host, so only a loopback JEV_ENDPOINT (a local model, tunnel or proxy) can answer Judge, and Judge sends the text there; a remote endpoint or a key alone fails with 502 real_unavailable. The REAL line says that.
 export const MODE_LINES = {
   mock: "SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.",
-  real: "Real is selectable once a key is configured, but the lab's own network guard blocks every outbound call. Judge shows an error instead of a model verdict, and nothing is sent. The rules decider, thresholds and bake-off stay local.",
+  real: "Real is on, but the lab's network guard blocks every call except to this machine: only a local model (a loopback JEV_ENDPOINT) can work, and Judge sends your text to it; any other endpoint fails with an error and nothing is sent. The rules decider, thresholds and bake-off stay local.",
 };
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* not remembered */ } };

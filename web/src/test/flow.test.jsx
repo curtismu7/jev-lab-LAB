@@ -55,6 +55,7 @@ test("intent verdicts with several underscores read as words (check miles balanc
   const user = userEvent.setup();
   render(<App />);
   await screen.findByTestId("mode-badge");
+  fireEvent.click(await screen.findByTestId("mode-modal-ok"));
   await user.click(await screen.findByTestId("pick-intent"));
   await user.type(screen.getByTestId("judge-text"), "What is my miles balance?");
   await user.click(screen.getByTestId("judge-run"));
@@ -72,6 +73,7 @@ test("threshold sliders clamp into the request", async () => {
   const user = userEvent.setup();
   render(<App />);
   await screen.findByTestId("mode-badge");
+  fireEvent.click(await screen.findByTestId("mode-modal-ok"));
   fireEvent.change(screen.getByTestId("deny-slider"), { target: { value: "0.25" } });
   fireEvent.change(screen.getByTestId("stepup-slider"), { target: { value: "0.2" } });
   await user.type(screen.getByTestId("judge-text"), "x");
@@ -125,7 +127,7 @@ test("a lab in Real shows nothing until /api/info answers, then REAL, and the RE
   const modal = screen.getByTestId("mode-modal");
   expect(modal).toHaveTextContent(/REAL/);
   expect(modal).toHaveTextContent(MODE_LINES.real);
-  expect(modal).toHaveTextContent(/network guard blocks every outbound call/);
+  expect(modal).toHaveTextContent(/network guard blocks every call except to this machine/);
   expect(modal).toHaveTextContent(/The rules decider, thresholds and bake-off stay local/);
 });
 

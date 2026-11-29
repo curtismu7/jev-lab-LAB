@@ -23,6 +23,6 @@ export const HELP_SECTIONS = [
   },
   {
     heading: "Mock vs Real honesty",
-    body: "The header shows a Mock / Real badge. In this lab Real means the model decider calls a configured decision-model API (an OpenRouter key or JEV_ENDPOINT + JEV_MODEL in the owner's shared .env) — question definitions stay server-side so the Real path is never an open proxy to the key. A failing API surfaces its error honestly (HTTP 502); nothing falls back to Mock silently. Today the lab's own network guard blocks that call, so Judge in Real shows an error. If Real is not configured the button is disabled with a how-to tooltip. Everything on the page is still labelled SIMULATED in Mock mode."
+    body: "The header shows a Mock / Real badge. In this lab Real means the model decider calls a configured decision-model API (an OpenRouter key or JEV_ENDPOINT + JEV_MODEL in the owner's shared .env) — question definitions stay server-side so the Real path is never an open proxy to the key. A failing API surfaces its error honestly (HTTP 502); nothing falls back to Mock silently. The lab's own network guard blocks every call except to this machine, so only a local model (a loopback JEV_ENDPOINT) can answer, and Judge sends your text to it; any other endpoint shows an error and nothing is sent. If Real is not configured the button is disabled with a how-to tooltip. Everything on the page is still labelled SIMULATED in Mock mode."
   }
 ];
