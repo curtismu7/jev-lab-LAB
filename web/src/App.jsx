@@ -13,10 +13,10 @@ import JudgeTab from "./tabs/JudgeTab.jsx";
 import BakeoffTab from "./tabs/BakeoffTab.jsx";
 
 export const TABS = [["judge", "Judge"], ["bakeoff", "Bake-off"]];
-// Real-or-mock modal lines. Real is limited: only the model's verdict in Judge reaches the decision-model API (the rules decider and the bake-off stay local), so the REAL line says what stays simulated.
+// Real-or-mock modal lines. Real would send only Judge's model call to the decision-model API, but the runtime netguard (installNetguard(), no allowlist) blocks it today (Judge answers 502 real_unavailable), so the REAL line says that.
 export const MODE_LINES = {
   mock: "SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.",
-  real: "In Judge, the model's verdict comes from the configured decision-model API with the owner's key (your text is sent to it). The rules decider and the thresholds are the lab's own. The bake-off corpora stay simulated.",
+  real: "Real is selectable once a key is configured, but the lab's own network guard blocks every outbound call. Judge shows an error instead of a model verdict, and nothing is sent. The rules decider, thresholds and bake-off stay local.",
 };
 const read = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, v); } catch { /* not remembered */ } };

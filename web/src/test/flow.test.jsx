@@ -125,8 +125,8 @@ test("a lab in Real shows nothing until /api/info answers, then REAL, and the RE
   const modal = screen.getByTestId("mode-modal");
   expect(modal).toHaveTextContent(/REAL/);
   expect(modal).toHaveTextContent(MODE_LINES.real);
-  expect(modal).toHaveTextContent(/The rules decider and the thresholds are the lab's own/);
-  expect(modal).toHaveTextContent(/The bake-off corpora stay simulated/);
+  expect(modal).toHaveTextContent(/network guard blocks every outbound call/);
+  expect(modal).toHaveTextContent(/The rules decider, thresholds and bake-off stay local/);
 });
 
 test("rule 19: the toggle renders both buttons; Real is disabled with the how-to when unconfigured", async () => {

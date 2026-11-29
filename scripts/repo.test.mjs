@@ -85,7 +85,7 @@ test('every surface that says what the lab simulates names the mode (placeholder
   assert.match(read('web/index.html'), /MOCK mode\. SIMULATED/);
   assert.match(read('server/src/app.js'), /MOCK mode\. SIMULATED/);
   assert.match(read('web/src/App.jsx'), /mock: "SIMULATED: the decision model is a deterministic feature scorer, not an LLM\./);
-  assert.match(read('web/src/App.jsx'), /real: ".*The bake-off corpora stay simulated\."/);
+  assert.match(read('web/src/App.jsx'), /real: ".*The rules decider, thresholds and bake-off stay local\."/);
 });
 
 test('hygiene: every host in every tracked text file is reserved, no keys or literal JWTs, no tenant-looking ids, no mermaid', () => {

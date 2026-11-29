@@ -44,7 +44,7 @@ PORT=<other port> npm start
 A visible Mock / Real toggle sits in the header of every page; pressed = current mode, switching needs no restart.
 
 - **Mock** (default): both deciders run in-process; the "decision model" is the deterministic feature scorer, labelled SIMULATED. Fully offline.
-- **Real**: the model decider calls the configured decision-model API — `OPENROUTER_API_KEY`, or `JEV_ENDPOINT` + `JEV_MODEL` in the shared `~/Development/.env` (owner sets the key). The question definitions stay server-side, so the Real path is never an open proxy to the key. A failing API surfaces its error honestly (HTTP 502); nothing falls back to Mock silently. The bake-off always runs the simulated model (it is the baseline).
+- **Real**: the model decider calls the configured decision-model API — `OPENROUTER_API_KEY`, or `JEV_ENDPOINT` + `JEV_MODEL` in the shared `~/Development/.env` (owner sets the key). The question definitions stay server-side, so the Real path is never an open proxy to the key. A failing API surfaces its error honestly (HTTP 502); nothing falls back to Mock silently. Today the runtime netguard (`installNetguard()`, no allowlist) blocks that call too, so Judge in Real answers 502 "network blocked". The bake-off always runs the simulated model (it is the baseline).
 - **Real not configured**: the Real button is disabled with a how-to tooltip, and `POST /api/mode {source:"real"}` answers 409 with the same message. Default source is Real if configured, else Mock.
 
 ## Health, doctor and reset
