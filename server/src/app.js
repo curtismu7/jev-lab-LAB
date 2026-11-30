@@ -17,7 +17,7 @@ import { shelfInfo } from './shelfLink.js';
 const WEB_DIST = process.env.WEB_DIST || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../web/dist');
 const bad = (res, message, status = 400) => res.status(status).json({ error: status === 404 ? 'not_found' : 'bad_request', message });
 export const BANNER = (source) => source === 'real'
-  ? 'REAL mode. Judgments go to the configured decision-model API with the owner\'s key. The bake-off corpora stay simulated.'
+  ? 'REAL mode. The lab\'s network guard blocks every call except to this machine: only a local model (a loopback JEV_ENDPOINT) can answer in Judge, and Judge sends the text to it; any other endpoint fails with an error and nothing is sent. The rules decider and the thresholds are the lab\'s own. The bake-off corpora stay simulated.'
   : 'MOCK mode. SIMULATED: the decision model is a deterministic feature scorer, not an LLM. No tenant, no outbound network, no paid API.';
 const LIMITS = { text: 300, stepUpAt: [0, 1], denyAt: [0, 1] };
 const STEP_UP_DEFAULT = 0.4;
@@ -73,6 +73,9 @@ export function createApp({ health = createHealth(), mode = createMode() } = {})
     if (!text.trim()) return bad(res, 'text is required');
     const th = thresholds(req.body);
     if (!th) return bad(res, 'stepUpAt and denyAt must be numbers in [0,1] with stepUpAt <= denyAt');
+    // Scan first: in Real the text is sent to the configured endpoint, so a flagged text must be refused before that call.
+    const safety = [...scanHosts(text), ...scanKeys(text)];
+    if (safety.length) return bad(res, 'text must not carry hosts or key-looking strings');
     const rules = rulesDecide(scenario, text);
     let model = modelDecide(scenario, text);
     if (mode.source() === 'real') {
@@ -80,8 +83,6 @@ export function createApp({ health = createHealth(), mode = createMode() } = {})
       catch (e) { return res.status(502).json({ error: 'real_unavailable', message: e.message }); }
     }
     const policy = (score) => (score >= th.denyAt ? 'deny' : score >= th.stepUpAt ? 'stepup' : 'allow');
-    const safety = [...scanHosts(text), ...scanKeys(text)];
-    if (safety.length) return bad(res, 'text must not carry hosts or key-looking strings');
     return res.json({
       banner: BANNER(mode.source()), scenario, text, thresholds: th, epoch,
       source: mode.source(),

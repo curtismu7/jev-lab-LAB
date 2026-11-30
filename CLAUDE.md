@@ -17,7 +17,7 @@ The business story is **AirGuard Airlines**, a fictional airline (airlines verti
 ## Non-negotiables
 
 - Loopback bind only (`JEVL_BIND` opt-in; Docker sets it and publishes `127.0.0.1:` only). Host check + same-origin writes on everything.
-- Netguard blocks every non-loopback outbound in Mock; Real mode's one fetch is the configured API only.
+- Netguard (no allowlist) refuses every non-loopback host in Mock and in Real. Real's one fetch (Judge, to `JEV_ENDPOINT`) works only for a loopback endpoint (a local model, tunnel or proxy) and sends the text there; a remote endpoint or a key alone fails with 502 and nothing is sent.
 - No tenant, no credentials, no identifiers from other projects. Only `.invalid` / `.example` hosts in shipped text (scanned by the doctor).
 - No key-looking strings in shipped text; the shared env's secret is read once, never returned, never logged.
 - Node 26 only. Tests: `node --test test/*.test.js` (server), vitest (web), repo checks pin README/docs/truth.
