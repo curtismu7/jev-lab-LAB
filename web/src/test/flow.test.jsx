@@ -134,10 +134,10 @@ test("a lab in Real shows nothing until /api/info answers, then REAL, and the RE
 test("rule 19: the toggle renders both buttons; Real is disabled with the how-to when unconfigured", async () => {
   render(<App />);
   await screen.findByTestId("mode-badge");
-  const real = screen.getByRole("option", { name: "Real" });
-  expect(real).toBeDisabled();
+  const real = screen.getByTestId("mode-real");
+  expect(real).toHaveAttribute("aria-disabled", "true");
   expect(real.getAttribute("title")).toMatch(/OPENROUTER_API_KEY/);
-  expect(screen.getByTestId("mode-select").value).toBe("mock");
+  expect(screen.getByTestId("mode-mock")).toHaveAttribute("aria-pressed", "true");
 });
 
 test("one scenario row per tab: Judge shows only its own picker, Bake-off keeps the shortcut row into Judge", async () => {
