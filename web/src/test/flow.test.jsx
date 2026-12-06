@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import App, { MODE_LINES } from "../App.jsx";
 import { judge, bakeoff, getInfo } from "../lib/api.js";
+import { AIRLINE, findRetiredNames } from "../../../server/src/brand/airlineBrand.js";
 
 vi.mock("../lib/api.js", () => ({
   getTalkTrack: vi.fn(async () => ({ talkTrack: [] })),
@@ -14,7 +15,7 @@ vi.mock("../lib/api.js", () => ({
   getCatalog: vi.fn(async () => ({
     banner: "B", mode: "mock",
     scenarios: [
-      { key: "injection", label: "Prompt injection", kind: "score", question: "q1", about: "a1", howUsed: "u1" },
+      { key: "injection", label: "Prompt injection", kind: "score", question: `Judge this ${AIRLINE.name} passenger message`, about: "a1", howUsed: "u1" },
       { key: "intent", label: "Intent routing", kind: "choice", question: "q2", about: "a2", howUsed: "u2", choices: ["check_miles_balance", "request_refund", "other"] },
       { key: "risk", label: "Step-up risk", kind: "score", question: "q3", about: "a3", howUsed: "u3" },
     ],
@@ -25,6 +26,12 @@ vi.mock("../lib/api.js", () => ({
   judge: vi.fn(),
   bakeoff: vi.fn(),
 }));
+
+test("the rendered default Judge question uses the shared airline and no retired name", async () => {
+  render(<App />);
+  await screen.findByText(`Judge this ${AIRLINE.name} passenger message`);
+  expect(findRetiredNames(document.body.textContent)).toEqual([]);
+});
 
 test("judge: both deciders render with policy pills", async () => {
   judge.mockResolvedValueOnce({

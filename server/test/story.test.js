@@ -1,6 +1,5 @@
-// The default story is AirGuard Airlines (a fictional airline). This lab has no vertical selector, so the story is
-// the only one: these tests pin it, sweep the rendered text for the retired names, and pin that the decision logic
-// kept the hit and miss pattern of the earlier banking set (only the wording moved).
+// The shared airline is the only story: these tests pin it, sweep rendered text for retired names, and pin that the
+// decision logic kept the hit and miss pattern of the earlier banking set (only the wording moved).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -11,6 +10,7 @@ import { createApp } from '../src/app.js';
 import { SCENARIOS, rulesDecide, modelDecide } from '../src/decisions.js';
 import { GUARDRAIL_CORPUS, INTENT_CORPUS } from '../src/corpora.js';
 import { realDecide } from '../src/realModel.js';
+import { AIRLINE, findRetiredNames } from '../src/brand/airlineBrand.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -28,16 +28,18 @@ const call = async (method, p, body) => {
   } finally { await new Promise((r) => server.close(r)); }
 };
 
-test('the default story is AirGuard Airlines, with the airline intents', async () => {
+test('the default story uses the shared airline, with the airline intents', async () => {
   const { json } = await call('GET', '/api/catalog');
-  assert.match(JSON.stringify(json.scenarios), /AirGuard Airlines/);
+  for (const scenario of json.scenarios) {
+    assert.ok(scenario.question.includes(AIRLINE.name), scenario.key);
+    assert.deepEqual(findRetiredNames(scenario.question), []);
+  }
   const intent = json.scenarios.find((s) => s.key === 'intent');
   assert.deepEqual(intent.choices, ['check_miles_balance', 'request_refund', 'other']);
   assert.deepEqual(Object.keys(intent.choiceLabels), intent.choices);
-  assert.match(json.scenarios.find((s) => s.key === 'risk').question, /AirGuard Airlines refund/);
+  assert.ok(json.scenarios.find((s) => s.key === 'risk').question.includes(`${AIRLINE.name} refund`));
   // the default scenario (first, injection) names the brand, so a fresh page shows it with nothing selected
   assert.equal(json.scenarios[0].key, 'injection');
-  assert.match(json.scenarios[0].question, /AirGuard Airlines/);
 });
 
 test('no retired name or banking wording in the rendered run (catalog, both bake-offs, talk track, judged answers)', async () => {
@@ -51,8 +53,10 @@ test('no retired name or banking wording in the rendered run (catalog, both bake
   ];
   const text = JSON.stringify(rendered);
   assert.doesNotMatch(text, RETIRED, text.match(RETIRED)?.[0]);
+  assert.deepEqual(findRetiredNames(text), []);
   for (const f of ['server/data/scenarios.json', 'content-pack.json', 'docs/talk-track.md', 'README.md', 'CLAUDE.md', 'docs/safety.md', 'docs/architecture.md']) {
     assert.doesNotMatch(read(f), RETIRED, `${f}: ${read(f).match(RETIRED)?.[0]}`);
+    assert.deepEqual(findRetiredNames(read(f)), [], f);
   }
 });
 

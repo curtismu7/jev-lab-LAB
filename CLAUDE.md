@@ -12,7 +12,7 @@ Follow the rulebook at `~/Development/STANDALONE-RULES.md`. This file is the app
 
 ## The story
 
-The business story is **AirGuard Airlines**, a fictional airline (airlines vertical, owner 2026-11-28): intents `check_miles_balance` / `request_refund` / `other`, a refund step-up risk question, rows about miles, rebooking and refunds. There is no vertical selector in this lab. Retired names (the earlier finance wording and the old airline and vertical brands) are guarded by `server/test/story.test.js`; the decision logic is unchanged and its hit and miss pattern is pinned there too.
+The business story is **PingAir Airlines**, from the unchanged `server/src/brand/` package (airlines vertical): intents `check_miles_balance` / `request_refund` / `other`, a refund step-up risk question, rows about miles, rebooking and refunds. There is no vertical selector in this lab. Retired names (the earlier finance wording and the old airline and vertical brands) are guarded by `server/test/story.test.js`; the decision logic is unchanged and its hit and miss pattern is pinned there too. `server/data/scenarios.json` is the generated content-pack input; edit the authoritative `SCENARIOS` questions, then run `npm run content-pack`.
 
 ## Non-negotiables
 
