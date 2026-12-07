@@ -5,7 +5,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const { scenarios } = JSON.parse(fs.readFileSync(path.join(ROOT, 'server/data/scenarios.json'), 'utf8'));
+const { SCENARIOS } = await import('../server/src/decisions.js');
+const scenarioPath = path.join(ROOT, 'server/data/scenarios.json');
+export const scenarioData = () => ({ scenarios: Object.values(SCENARIOS) });
+const { scenarios } = scenarioData();
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 
 const tryCard = (s) => ({ id: `try-${s.key}`, label: s.label, description: s.question, group: 'try-it', action: { type: 'route', href: '/#/judge' } });
@@ -36,6 +39,7 @@ export function buildPack() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  fs.writeFileSync(scenarioPath, JSON.stringify(scenarioData(), null, 2) + '\n');
   fs.writeFileSync(path.join(ROOT, 'content-pack.json'), JSON.stringify(buildPack(), null, 2) + '\n');
   console.log('content-pack.json written');
 }

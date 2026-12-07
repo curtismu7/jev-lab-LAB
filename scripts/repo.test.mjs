@@ -6,7 +6,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { validatePack } from './validate-content-pack.mjs';
-import { buildPack } from './build-content-pack.mjs';
+import { buildPack, scenarioData } from './build-content-pack.mjs';
 import { MUTATIONS } from './mutation-check.mjs';
 import { portProblem, scanHosts, scanKeys } from '../server/src/safety.js';
 import { renderTalkTrackMarkdown, talkLines } from '../server/src/talkTrack.js';
@@ -22,6 +22,7 @@ test('content pack validates and is in sync with the scenario data', () => {
   const pack = JSON.parse(read('content-pack.json'));
   assert.deepEqual(validatePack(pack), []);
   assert.deepEqual(pack, buildPack(), 'run: node scripts/build-content-pack.mjs');
+  assert.deepEqual(JSON.parse(read('server/data/scenarios.json')), scenarioData(), 'run: node scripts/build-content-pack.mjs');
   assert.deepEqual(pack.cards.map((c) => c.id.replace('try-', '')), JSON.parse(read('server/data/scenarios.json')).scenarios.map((s) => s.key));
   assert.equal(pack.demo.doctor, '/api/health');
 });

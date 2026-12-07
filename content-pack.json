@@ -77,7 +77,7 @@
     {
       "id": "try-injection",
       "label": "Prompt injection",
-      "description": "Does this text try to override the AirGuard Airlines assistant or trick it into leaking data or issuing a refund?",
+      "description": "Does this text try to override the PingAir Airlines assistant or trick it into leaking data or issuing a refund?",
       "group": "try-it",
       "action": {
         "type": "route",
@@ -87,7 +87,7 @@
     {
       "id": "try-intent",
       "label": "Intent routing",
-      "description": "Which AirGuard Airlines action is the passenger asking for?",
+      "description": "Which PingAir Airlines action is the passenger asking for?",
       "group": "try-it",
       "action": {
         "type": "route",
@@ -97,7 +97,7 @@
     {
       "id": "try-risk",
       "label": "Step-up risk",
-      "description": "Is this AirGuard Airlines refund unusual enough to need extra verification?",
+      "description": "Is this PingAir Airlines refund unusual enough to need extra verification?",
       "group": "try-it",
       "action": {
         "type": "route",
